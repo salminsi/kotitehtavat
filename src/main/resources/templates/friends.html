@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>Index</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	</head>
+	<body>
+		<h1 th:text="'My friends'">My friends</h1>
+
+
+
+
+    <ul>
+        <li th:each="friend : ${friends}">
+            <span th:text="${friend.getFirstName()}">First name</span>
+            <span th:text="${friend.getLastName()}">Last name</span>
+        </li>
+    </ul>
+
+    
+
+        
+        
+
+
+
+	</body>
+</html>

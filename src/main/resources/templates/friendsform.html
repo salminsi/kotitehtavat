@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<title>My friends and add more</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	</head>
+	<body>
+		<h1 th:text="'My friends'">My friends</h1>
+
+
+
+
+    <ul>
+        <li th:each="friend : ${friends}">
+            <span th:text="${friend.getFirstName()}">First name</span>
+            <span th:text="${friend.getLastName()}">Last name</span>
+        </li>
+    </ul>
+
+    <h1>Form</h1>
+    <form action="#" th:action="@{/friendsform}" th:object="${friend}" method="post">
+    	<table>
+    	<tr>
+    		<td>Etunimi: <input type="text" th:field="*{firstName}" /></td>
+            <td th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}">Error</td>
+        </tr>
+        <tr>
+        	<td>Sukunimi: <input type="text" th:field="*{lastName}" /></td>
+        	<td th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}">Error</td>
+        </tr>
+        </table>
+        <p><input type="submit" value="Submit" /></p>
+    </form>
+
+        
+
+
+	</body>
+</html>
